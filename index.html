@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeScribe — Global Creator Studio</title>
+  <meta name="description" content="PrimeScribe is a free, private, browser-based creator studio for viral hooks, SRT subtitles, and 9:16 cover cards in multiple languages. No login, no watermarks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">PS</span>
+        <div>
+          <h1>PrimeScribe</h1>
+          <p class="subtitle">Hooks · SRT Subtitles · 9:16 Cover Studio — Global &amp; Browser-Only</p>
+        </div>
+      </div>
+      <div class="pill">Zero API Cost · Private</div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="PrimeScribe Tools">
+      <button id="tab-btn-hooks" class="tab active" data-tab="hooks" role="tab" aria-selected="true" aria-controls="tab-hooks">Hook &amp; Caption</button>
+      <button id="tab-btn-srt" class="tab" data-tab="srt" role="tab" aria-selected="false" aria-controls="tab-srt">SRT Subtitles</button>
+      <button id="tab-btn-card" class="tab" data-tab="card" role="tab" aria-selected="false" aria-controls="tab-card">9:16 Cover Card</button>
+    </nav>
+
+    <main>
+      <!-- Tab 1: Hook & Caption Generator -->
+      <section id="tab-hooks" class="panel active" role="tabpanel" aria-labelledby="tab-btn-hooks">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Generate Hooks &amp; Captions</h2>
+            <p class="muted">Create high-retention hooks, CTAs, and hashtags for YouTube Shorts, Reels, and TikTok in seconds.</p>
+
+            <label for="hook-topic">Topic / Keyword</label>
+            <input id="hook-topic" type="text" placeholder="e.g. AI productivity, Street food, Fitness tips" value="AI Productivity" />
+
+            <div class="row-2">
+              <div>
+                <label for="hook-niche">Niche</label>
+                <select id="hook-niche">
+                  <option value="tech">Tech &amp; AI</option>
+                  <option value="business">Business &amp; Finance</option>
+                  <option value="motivation">Motivation &amp; Mindset</option>
+                  <option value="gaming">Gaming</option>
+                  <option value="food">Food &amp; Lifestyle</option>
+                  <option value="education">Education &amp; Tips</option>
+                </select>
+              </div>
+              <div>
+                <label for="hook-lang">Language</label>
+                <select id="hook-lang">
+                  <option value="english" selected>English (Global)</option>
+                  <option value="spanish">Español (Spanish)</option>
+                  <option value="french">Français (French)</option>
+                  <option value="hindi">हिन्दी (Hindi)</option>
+                  <option value="tamil">தமிழ் (Tamil)</option>
+                  <option value="tanglish">Tanglish</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="hook-tone">Style</label>
+            <select id="hook-tone">
+              <option value="punchy">Punchy &amp; Bold</option>
+              <option value="curious">Curiosity Gap</option>
+              <option value="list">Listicle / Tips</option>
+            </select>
+
+            <div class="actions">
+              <button id="btn-generate-hooks" class="btn primary">Generate Pack</button>
+              <button id="btn-copy-all" class="btn ghost">Copy All</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="output-head">
+              <h2>Ready-to-Use Pack</h2>
+              <span id="hook-status" class="status-pill" aria-live="polite">Ready</span>
+            </div>
+            <div id="hooks-output" class="output-list"></div>
+
+            <label for="hashtags-box" class="mt">Hashtags</label>
+            <div class="copy-row">
+              <textarea id="hashtags-box" rows="2" readonly></textarea>
+              <button id="btn-copy-tags" class="btn small">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: SRT Subtitle Builder -->
+      <section id="tab-srt" class="panel" role="tabpanel" aria-labelledby="tab-btn-srt">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Script → SRT Subtitle Converter</h2>
+            <p class="muted">Paste any script in any language and export a clean <code>.srt</code> file for CapCut, Premiere Pro, DaVinci Resolve, or YouTube.</p>
+
+            <label for="srt-script">Voiceover Script</label>
+            <textarea id="srt-script" rows="8" placeholder="Paste your script here...">These three simple habits will double your focus this week. First, silence notifications for your first ninety minutes. Second, write down the single task that matters most before checking your inbox. Third, batch small errands into one afternoon block. Save this checklist and try it tomorrow morning.</textarea>
+
+            <div class="row-2">
+              <div>
+                <label for="srt-words">Words per line</label>
+                <input id="srt-words" type="number" min="2" max="12" value="5" />
+              </div>
+              <div>
+                <label for="srt-seconds">Seconds per caption</label>
+                <input id="srt-seconds" type="number" min="1" max="10" step="0.5" value="2.5" />
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="btn-build-srt" class="btn primary">Build SRT</button>
+              <button id="btn-download-srt" class="btn ghost">Download .srt</button>
+              <button id="btn-copy-srt" class="btn ghost">Copy SRT</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="output-head">
+              <h2>SRT Preview</h2>
+              <span id="srt-meta" class="status-pill">0 captions</span>
+            </div>
+            <textarea id="srt-output" class="mono" rows="15" aria-label="Generated SRT subtitle preview" readonly></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: 9:16 Cover Card Maker -->
+      <section id="tab-card" class="panel" role="tabpanel" aria-labelledby="tab-btn-card">
+        <div class="grid-2">
+          <div class="card">
+            <h2>9:16 Cover Card Studio</h2>
+            <p class="muted">Design crisp 1080×1920 covers for Reels, Shorts, and TikTok directly in your browser. Zero watermarks.</p>
+
+            <label for="card-badge">Top Badge</label>
+            <input id="card-badge" type="text" value="FEATURED GUIDE" maxlength="28" />
+
+            <label for="card-title">Main Headline</label>
+            <textarea id="card-title" rows="3" maxlength="120">3 Quiet Habits That Multiply Your Daily Output</textarea>
+
+            <label for="card-sub">Subtitle / Call to Action</label>
+            <input id="card-sub" type="text" value="Save &amp; Follow for Weekly Playbooks" maxlength="80" />
+
+            <div class="row-2">
+              <div>
+                <label for="card-handle">Channel Handle</label>
+                <input id="card-handle" type="text" value="@primescribe" maxlength="40" />
+              </div>
+              <div>
+                <label for="card-theme">Theme</label>
+                <select id="card-theme">
+                  <option value="midnight">Midnight Neon</option>
+                  <option value="sunset">Sunset Gold</option>
+                  <option value="emerald">Emerald Dark</option>
+                  <option value="violet">Royal Violet</option>
+                  <option value="paper">Clean Paper</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="btn-download-card" class="btn primary">Download 1080×1920 PNG</button>
+            </div>
+          </div>
+
+          <div class="card preview-card">
+            <div class="output-head">
+              <h2>Live Preview (9:16)</h2>
+              <span class="status-pill">1080 × 1920</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="cover-canvas" width="1080" height="1920"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><strong>PrimeScribe</strong> · 100% client-side privacy · Unlimited usage · Zero API cost</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
